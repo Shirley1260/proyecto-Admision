@@ -1,2 +1,71 @@
 # proyecto-Admision
-Proyecto de admisión universitaria desarrollado como ejercicio práctico de clase, integrando Python, Machine Learning y FastAPI. Incluye generación y preprocesamiento de datos, entrenamiento y evaluación del modelo, API REST con GET y POST, validación de datos y un frontend web para realizar predicciones.
+
+Proyecto de admisión universitaria desarrollado como ejercicio práctico de clase. Esta aplicación integra generación y preprocesamiento de datos, entrenamiento de un modelo de Machine Learning y una API web con FastAPI para evaluar la probabilidad de admisión de aspirantes.
+
+Características
+- Modelo de clasificación entrenado y serializado (`modelo_admision.joblib`).
+- Interfaz HTTP con FastAPI y plantillas Jinja2 para un frontend simple.
+- Ejemplo de conjunto de datos: `aspirantes.csv`.
+
+Estructura del repositorio
+- `main.py` - API principal (FastAPI). Contiene la carga del modelo y los endpoints.
+- `aspirantes.csv` - Datos de ejemplo usados para análisis/entrenamiento.
+- `modelo_admision.joblib` - Modelo serializado (no incluido en el repositorio por tamaño, agregar si se dispone).
+- `templates/` - Plantillas HTML (index.html) para la interfaz.
+- `static/` - Recursos estáticos (CSS/JS/imagenes) usados por el frontend.
+- `requirements.txt` - Dependencias del proyecto.
+
+Requisitos
+- Python 3.10+
+- Las dependencias listadas en `requirements.txt` (pip install -r requirements.txt).
+
+Instalación y ejecución local
+1. Clona el repositorio:
+   git clone https://github.com/Shirley1260/proyecto-Admision.git
+2. Entra al directorio del proyecto:
+   cd proyecto-Admision
+3. Crea y activa un entorno virtual (opcional pero recomendado):
+   python -m venv .venv
+   source .venv/bin/activate  # Linux/macOS
+   .\.venv\\Scripts\\activate  # Windows
+4. Instala las dependencias:
+   pip install -r requirements.txt
+5. Asegúrate de tener el archivo `modelo_admision.joblib` en la raíz del proyecto. Si no lo tienes, ejecuta tu script de entrenamiento para generarlo o coloca un modelo compatible.
+6. Ejecuta la aplicación con uvicorn:
+   uvicorn main:app --reload --host 0.0.0.0 --port 8000
+7. Abre en tu navegador:
+   http://localhost:8000
+
+API
+- GET /
+  - Retorna la página principal (frontend) para ingresar datos del aspirante.
+
+- POST /evaluar
+  - Descripción: Evalúa un aspirante usando el modelo cargado.
+  - Entrada (JSON):
+    {
+      "edad": 20,
+      "promedio": 4.0,
+      "puntaje_icfes": 400,
+      "ciudad": "Bogota",
+      "colegio": "Publico",
+      "actividades_extracurriculares": 3
+    }
+  - Respuesta (JSON):
+    {
+      "admitido": true,
+      "probabilidad": 0.8123
+    }
+
+Notas importantes
+- El proyecto espera que el pipeline cargado (modelo_admision.joblib) acepte un DataFrame con las mismas columnas que `aspirantes.csv` (excepto la columna objetivo `admitido`).
+- Si tu modelo requiere preprocesamiento específico (encoding de variables categóricas, escalado, etc.), asegúrate de que ese preprocesamiento esté encapsulado dentro del pipeline serializado.
+
+Contribuciones
+Si deseas contribuir: abre un issue o envía un pull request describiendo el cambio.
+
+Licencia
+Este proyecto queda bajo la licencia MIT. Si prefieres otra licencia, modifícala según convenga.
+
+Contacto
+Proyecto mantenido por Shirley1260.
