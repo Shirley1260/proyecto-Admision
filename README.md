@@ -28,22 +28,16 @@ Proyecto de admisión universitaria desarrollado como ejercicio práctico de cla
    ```bash
    cd proyecto-Admision
    ```
-3. Crea y activa un entorno virtual (opcional pero recomendado):
-   ```bash
-   python -m venv .venv
-   source .venv/bin/activate  # Linux/macOS
-   .\.venv\\Scripts\\activate  # Windows
-   ```
-4. Instala las dependencias:
+3. Instala las dependencias:
    ```bash
    pip install -r requirements.txt
    ```
-5. Asegúrate de tener el archivo `modelo_admision.joblib` en la raíz del proyecto. Si no lo tienes, ejecuta tu script de entrenamiento para generarlo o coloca un modelo compatible.
-6. Ejecuta la aplicación con uvicorn:
+4. Asegúrate de tener el archivo `modelo_admision.joblib` en la raíz del proyecto. Si no lo tienes, ejecuta tu script de entrenamiento para generarlo o coloca un modelo compatible.
+5. Ejecuta la aplicación con uvicorn:
    ```bash
    uvicorn main:app --reload --host 0.0.0.0 --port 8000
    ```
-7. Abre en tu navegador:
+6. Abre en tu navegador:
    ```
    http://127.0.0.1:8000
    ```
@@ -158,10 +152,6 @@ print("Score test:", pipeline.score(X_test, y_test))
 # Serializar
 joblib.dump(pipeline, "modelo_admision.joblib")
 ```
-
-## Notas importantes
-- El proyecto espera que el pipeline cargado (`modelo_admision.joblib`) acepte un DataFrame con las mismas columnas que `aspirantes.csv` (excepto la columna objetivo `admitido`).
-- Si tu modelo requiere preprocesamiento específico (encoding de variables categóricas, escalado, etc.), asegúrate de que ese preprocesamiento esté encapsulado dentro del pipeline serializado.
 
 ## Contribuciones
 Si deseas contribuir: abre un issue o envía un pull request describiendo el cambio.
