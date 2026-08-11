@@ -57,8 +57,94 @@ API
       "probabilidad": 0.8123
     }
 
+Ejemplos de uso
+
+- Ejemplo curl
+
+```bash
+curl -X POST "http://localhost:8000/evaluar" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "edad": 20,
+    "promedio": 4.0,
+    "puntaje_icfes": 400,
+    "ciudad": "Bogota",
+    "colegio": "Publico",
+    "actividades_extracurriculares": 3
+  }'
+```
+
+- Ejemplo usando Python (requests)
+
+```python
+import requests
+
+url = "http://localhost:8000/evaluar"
+payload = {
+    "edad": 20,
+    "promedio": 4.0,
+    "puntaje_icfes": 400,
+    "ciudad": "Bogota",
+    "colegio": "Publico",
+    "actividades_extracurriculares": 3
+}
+resp = requests.post(url, json=payload)
+print(resp.status_code)
+print(resp.json())
+```
+
+Entrenamiento y serialización del pipeline
+
+A continuación un ejemplo mínimo con scikit-learn para entrenar y serializar un pipeline que acepte las columnas del CSV. Ajusta preprocessing, features y modelo según tus datos reales.
+
+```python
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from sklearn.compose import ColumnTransformer
+from sklearn.pipeline import Pipeline
+from sklearn.ensemble import RandomForestClassifier
+import joblib
+
+# Cargar datos
+df = pd.read_csv("aspirantes.csv")
+X = df.drop(columns=["admitido"])
+y = df["admitido"]
+
+# Definir columnas
+numeric_cols = ["edad", "promedio", "puntaje_icfes", "actividades_extracurriculares"]
+cat_cols = ["ciudad", "colegio"]
+
+# Preprocesamiento
+numeric_transformer = StandardScaler()
+cat_transformer = OneHotEncoder(handle_unknown="ignore", sparse=False)
+
+preprocessor = ColumnTransformer(
+    transformers=[
+        ("num", numeric_transformer, numeric_cols),
+        ("cat", cat_transformer, cat_cols),
+    ]
+)
+
+# Pipeline completo
+pipeline = Pipeline(steps=[
+    ("preprocessor", preprocessor),
+    ("clf", RandomForestClassifier(n_estimators=100, random_state=42))
+])
+
+# Entrenar
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+pipeline.fit(X_train, y_train)
+
+# Evaluar (opcional)
+print("Score test:", pipeline.score(X_test, y_test))
+
+# Serializar
+joblib.dump(pipeline, "modelo_admision.joblib")
+```
+
 Notas importantes
-- El proyecto espera que el pipeline cargado (modelo_admision.joblib) acepte un DataFrame con las mismas columnas que `aspirantes.csv` (excepto la columna objetivo `admitido`).
+- El proyecto espera que el pipeline cargado (`modelo_admision.joblib`) acepte un DataFrame con las mismas columnas que `aspirantes.csv` (excepto la columna objetivo `admitido`).
 - Si tu modelo requiere preprocesamiento específico (encoding de variables categóricas, escalado, etc.), asegúrate de que ese preprocesamiento esté encapsulado dentro del pipeline serializado.
 
 Contribuciones
