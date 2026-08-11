@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sistema de Admisión Universitaria</title>
+
+    <link rel="stylesheet" href="/static/estilos.css">
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <div class="encabezado">
+            <h1>🎓 Sistema de Admisión Universitaria</h1>
+            <p>Evaluación automática de aspirantes mediante Inteligencia Artificial</p>
+        </div>
+
+        <div class="formulario">
+
+            <h2>Datos del aspirante</h2>
+
+            <!-- Edad -->
+            <label for="edad">Edad</label>
+            <input
+                type="number"
+                id="edad"
+                min="16"
+                max="30"
+                placeholder="Ejemplo: 19"
+            >
+
+            <!-- Promedio -->
+            <label for="promedio">Promedio académico</label>
+            <input
+                type="number"
+                id="promedio"
+                min="0"
+                max="5"
+                step="0.01"
+                placeholder="Ejemplo: 4.5"
+            >
+
+            <!-- ICFES -->
+            <label for="puntaje_icfes">Puntaje ICFES</label>
+            <input
+                type="number"
+                id="puntaje_icfes"
+                min="180"
+                max="500"
+                placeholder="Ejemplo: 350"
+            >
+
+            <!-- Ciudad -->
+            <label for="ciudad">Ciudad</label>
+
+            <select id="ciudad">
+                <option value="Bogota">Bogota</option>
+                <option value="Medellin">Medellin</option>
+                <option value="Cali">Cali</option>
+                <option value="Barranquilla">Barranquilla</option>
+            </select>
+
+            <!-- Colegio -->
+            <label for="colegio">Tipo de colegio</label>
+
+            <select id="colegio">
+                <option value="Publico">Publico</option>
+                <option value="Privado">Privado</option>
+                <option value="Bilingue">Bilingue</option>
+                <option value="Tecnico">Tecnico</option>
+            </select>
+
+            <!-- Actividades extracurriculares -->
+            <label for="actividades_extracurriculares">Actividades extracurriculares</label>
+
+            <input
+                type="number"
+                id="actividades_extracurriculares"
+                min="0"
+                placeholder="Ejemplo: 1"
+            >
+
+            <!-- Botón -->
+            <button onclick="evaluarAspirante()">
+                Evaluar aspirante
+            </button>
+
+        </div>
+
+
+        <!-- Resultado -->
+
+        <div id="resultado" class="resultado oculto">
+
+            <h2>Resultado de la evaluación</h2>
+
+            <p id="estado"></p>
+
+            <p>
+                Probabilidad de admisión:
+                <strong id="probabilidad"></strong>
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        async function evaluarAspirante() {
+
+            // Obtener los datos del formulario
+
+            const edad = document.getElementById("edad").value;
+            const promedio = document.getElementById("promedio").value;
+            const puntaje = document.getElementById("puntaje_icfes").value;
+            const ciudad = document.getElementById("ciudad").value;
+            const colegio = document.getElementById("colegio").value;
+            const actividades = document.getElementById("actividades_extracurriculares").value;
+
+
+            // Validar campos
+
+            if (
+                edad === "" ||
+                promedio === "" ||
+                puntaje === "" ||
+                actividades === ""
+            ) {
+
+                alert("Por favor completa todos los campos.");
+
+                return;
+            }
+
+
+            // Crear objeto que enviaremos a FastAPI
+
+            const datos = {
+
+                edad: parseInt(edad),
+
+                promedio: parseFloat(promedio),
+
+                puntaje_icfes: parseInt(puntaje),
+
+                ciudad: ciudad,
+
+                colegio: colegio,
+
+                actividades_extracurriculares: parseInt(actividades)
+            };
+
+
+            try {
+
+                // Enviar los datos al endpoint POST /evaluar
+
+                const respuesta = await fetch("/evaluar", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify(datos)
+
+                });
+
+
+                // Obtener respuesta de FastAPI
+
+                const resultado = await respuesta.json();
+
+
+                // Mostrar resultado
+
+                const contenedorResultado =
+                    document.getElementById("resultado");
+
+                const estado =
+                    document.getElementById("estado");
+
+                const probabilidad =
+                    document.getElementById("probabilidad");
+
+
+                contenedorResultado.classList.remove("oculto");
+
+
+                if (resultado.admitido) {
+
+                    estado.innerHTML =
+                        "✅ <strong>ASPIRANTE ADMITIDO</strong>";
+
+                    estado.className = "admitido";
+
+                } else {
+
+                    estado.innerHTML =
+                        "❌ <strong>ASPIRANTE NO ADMITIDO</strong>";
+
+                    estado.className = "no-admitido";
+                }
+
+
+                // Convertir probabilidad a porcentaje
+
+                probabilidad.innerHTML =
+                    (resultado.probabilidad * 100).toFixed(2) + "%";
+
+
+            } catch (error) {
+
+                alert(
+                    "No fue posible comunicarse con la API."
+                );
+
+                console.error(error);
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
