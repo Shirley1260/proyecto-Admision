@@ -21,27 +21,24 @@ Proyecto de admisión universitaria desarrollado como ejercicio práctico de cla
 - Las dependencias listadas en `requirements.txt` (pip install -r requirements.txt).
 
 ## Instalación y ejecución local
-1. Clona el repositorio:
-   ```bash
-   git clone https://github.com/Shirley1260/proyecto-Admision.git
-   ```
-2. Entra al directorio del proyecto:
+
+1. Entra al directorio del proyecto:
    ```bash
    cd proyecto-Admision
    ```
-3. Instala las dependencias:
+2. Instala las dependencias:
    ```bash
    pip install -r requirements.txt
    ```
-4. Genera los datos ejecutando:
+3. Genera los datos ejecutando:
    ```bash
    python generar_datos.py
    ```
-5. Ejecuta la aplicación con uvicorn:
+4. Ejecuta la aplicación con uvicorn:
    ```bash
    uvicorn main:app --reload --host 0.0.0.0 --port 8000
    ```
-6. Abre en tu navegador:
+5. Abre en tu navegador:
    ```
    http://127.0.0.1:8000
    ```
