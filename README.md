@@ -165,12 +165,3 @@ print("Score test:", pipeline.score(X_test, y_test))
 # Serializar
 joblib.dump(pipeline, "modelo_admision.joblib")
 ```
-
-## Contribuciones
-Si deseas contribuir: abre un issue o envía un pull request describiendo el cambio.
-
-## Licencia
-Este proyecto queda bajo la licencia MIT. Si prefieres otra licencia, modifícala según convenga.
-
-## Contacto
-Proyecto mantenido por Shirley1260.
