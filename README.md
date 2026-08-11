@@ -9,6 +9,7 @@ Proyecto de admisión universitaria desarrollado como ejercicio práctico de cla
 
 ## Estructura del repositorio
 - `main.py` - API principal (FastAPI). Contiene la carga del modelo y los endpoints.
+- `generar_datos.py` - Script para generar el conjunto de datos `aspirantes.csv`.
 - `aspirantes.csv` - Datos de ejemplo usados para análisis/entrenamiento.
 - `modelo_admision.joblib` - Modelo serializado (no incluido en el repositorio por tamaño, agregar si se dispone).
 - `templates/` - Plantillas HTML (index.html) para la interfaz.
@@ -32,7 +33,10 @@ Proyecto de admisión universitaria desarrollado como ejercicio práctico de cla
    ```bash
    pip install -r requirements.txt
    ```
-4. Asegúrate de tener el archivo `modelo_admision.joblib` en la raíz del proyecto. Si no lo tienes, ejecuta tu script de entrenamiento para generarlo o coloca un modelo compatible.
+4. Genera los datos ejecutando:
+   ```bash
+   python generar_datos.py
+   ```
 5. Ejecuta la aplicación con uvicorn:
    ```bash
    uvicorn main:app --reload --host 0.0.0.0 --port 8000
@@ -67,6 +71,15 @@ Proyecto de admisión universitaria desarrollado como ejercicio práctico de cla
     }
     ```
 
+## Parámetros válidos
+
+- **edad**: Entre 16 y 30 años
+- **promedio**: Entre 2.5 y 5.0
+- **puntaje_icfes**: Entre 180 y 500
+- **ciudad**: "Bogota", "Medellin", "Cali", "Barranquilla"
+- **colegio**: "Publico", "Privado", "Bilingue", "Tecnico"
+- **actividades_extracurriculares**: Entre 0 y 10
+
 ## Ejemplos de uso
 
 ### Ejemplo curl
@@ -75,12 +88,12 @@ Proyecto de admisión universitaria desarrollado como ejercicio práctico de cla
 curl -X POST "http://127.0.0.1:8000/evaluar" \
   -H "Content-Type: application/json" \
   -d '{
-    "edad": 20,
-    "promedio": 4.0,
-    "puntaje_icfes": 400,
-    "ciudad": "Bogota",
-    "colegio": "Publico",
-    "actividades_extracurriculares": 3
+    "edad": 22,
+    "promedio": 4.2,
+    "puntaje_icfes": 420,
+    "ciudad": "Medellin",
+    "colegio": "Privado",
+    "actividades_extracurriculares": 5
   }'
 ```
 
@@ -91,12 +104,12 @@ import requests
 
 url = "http://127.0.0.1:8000/evaluar"
 payload = {
-    "edad": 20,
-    "promedio": 4.0,
-    "puntaje_icfes": 400,
-    "ciudad": "Bogota",
-    "colegio": "Publico",
-    "actividades_extracurriculares": 3
+    "edad": 22,
+    "promedio": 4.2,
+    "puntaje_icfes": 420,
+    "ciudad": "Medellin",
+    "colegio": "Privado",
+    "actividades_extracurriculares": 5
 }
 resp = requests.post(url, json=payload)
 print(resp.status_code)
